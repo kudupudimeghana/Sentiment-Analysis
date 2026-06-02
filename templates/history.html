@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}History{% endblock %}
+
+{% block content %}
+<div class="dashboard-box">
+    <h2>Analysis History</h2>
+
+    {% if analyses.items %}
+        <table class="history-table">
+            <tr>
+                <th>Product</th>
+                <th>Review</th>
+                <th>Sentiment</th>
+                <th>Polarity</th>
+                <th>Date</th>
+            </tr>
+
+            {% for item in analyses.items %}
+            <tr>
+                <td>{{ item.product_name }}</td>
+                <td>{{ item.review_text }}</td>
+                <td>{{ item.sentiment }}</td>
+                <td>{{ item.polarity }}</td>
+                <td>{{ item.created_at.strftime('%d-%m-%Y %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No analysis history found.</p>
+    {% endif %}
+</div>
+{% endblock %}
